@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>A garden in a font</title>
+<meta name="description" content="Write something and a garden grows out of it. No JavaScript, just a font.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cozy-isaac.github.io/garden-font/">
+<meta property="og:title" content="Write a garden">
+<meta property="og:description" content="Write something and a garden grows out of it. No JavaScript, just a font.">
+<meta property="og:image" content="https://cozy-isaac.github.io/garden-font/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A garden drawn by the font: a cat and a dog beside a flower, a tree with a butterfly, and a house with a bird on the roof, growing out of a line of writing">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Garden;src:url(Garden.woff2?v=8e0edfb1) format("woff2")}
+@font-face{font-family:Rubik;font-weight:400 600;font-display:swap;src:url(Rubik.woff2) format("woff2")}
+:root{color-scheme:light dark;--sky:light-dark(#cfe9f7,#1d2a4d);--low:light-dark(#eef8f1,#33456f);--ink:light-dark(#1f3326,#eef4ea);--band:light-dark(#fffdf6,#141d33);--line:light-dark(#1f332633,#eef4ea33)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--band);color:var(--ink);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:max(4vw,16px)}
+.top{background:linear-gradient(var(--sky),var(--low));padding-block:clamp(20px,3.5vw,44px)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:600}h2{font-size:clamp(26px,3.6vw,34px);line-height:1.15;margin:0 0 14px;font-weight:600}
+p{margin:0 0 14px;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+.bed{display:block;margin-top:22px;border:3px dashed var(--line);border-radius:22px;padding:12px 22px 22px;cursor:text}
+.bed:focus-within{border:3px solid var(--ink)}
+textarea,.g{font:clamp(42px,5.2vw,54px)/normal Garden}
+textarea{display:block;width:100%;min-height:7.9em;field-sizing:content;padding:0 .5em;border:0;background:none;color:var(--ink);resize:none;outline:0;overflow:hidden;caret-color:#e23d3d;text-align:justify;text-justify:none}
+textarea::placeholder{color:inherit;opacity:.45}
+.under{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;min-height:58px}
+button{font:600 16px Rubik,system-ui,sans-serif;color:var(--low);background:var(--ink);border:0;border-radius:99px;min-height:44px;padding:0 22px;cursor:pointer;flex:none}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+form:has(textarea:placeholder-shown) button{visibility:hidden}
+.how{padding-block:clamp(28px,4vw,56px)}
+.rows{display:grid;gap:26px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin:0 0 44px}
+.rows .g{white-space:pre;overflow:hidden;background:linear-gradient(var(--sky),var(--low));border-radius:16px;padding:0 .5em .25em;margin-bottom:10px}
+.rows p{margin:0}
+.more{margin-top:18px}
+.seeds{white-space:normal;background:linear-gradient(var(--sky),var(--low));border-radius:16px;padding:0 .5em .4em;overflow:hidden}
+</style></head><body><main>
+<section class="top"><div class="wrap">
+<h1>Write a garden</h1>
+<p>Every word you type grows into a plant. There’s no JavaScript here: it’s an ordinary text box with an unusual font.</p>
+<form autocomplete="off"><label class="bed"><textarea id="game" spellcheck="false" autocomplete="off" autocorrect="off" aria-label="Write something and watch it grow" placeholder="Write something, and watch it grow."></textarea></label>
+<div class="under"><span>Tested in Chrome and Firefox. It may not work in Safari.</span><button type="reset">Start over</button></div></form>
+</div></section>
+<section class="how"><div class="wrap">
+<h2>What grows</h2>
+<div class="rows">
+<div><div class="g">a an ant honeysuckle</div><p>Longer words grow taller. Nine letters or more make a tree.</p></div>
+<div><div class="g">pit pat pot put</div><p>The first letter picks the flower. Every other letter adds a piece of its own, so different words grow different plants.</p></div>
+<div><div class="g">rose! daisy. tulip? it’s</div><p>Punctuation is alive. Bugs settle on the plant before them.</p></div>
+<div><div class="g">oh, wonderful, home,</div><p>Commas are birds. They land if there’s a tree or a roof.</p></div>
+</div>
+<h2>The weather</h2>
+<p>Some words change everything around them.</p>
+<div class="rows">
+<div><div class="g">rain on a rose, by my cat</div><p>Rain makes flowers grow. Cats don’t like it.</p></div>
+<div><div class="g">night, a cat, my house,</div><p>Night brings out the stars, and a few other things.</p></div>
+<div><div class="g">snow on a tree and a house</div><p>Snow settles on the ground, the roof and the trees.</p></div>
+<div><div class="g">the rain and sun</div><p>You know what happens when these two meet.</p></div>
+</div>
+<h2>Company</h2>
+<div class="rows">
+<div><div class="g">rain on a cat and a dog</div><p>Friends share an umbrella.</p></div>
+<div><div class="g">two cats, three cats</div><p>A plural makes a pair. A bigger number before it makes a family.</p></div>
+<div><div class="g">one, two, three,</div><p>The first comma is one bird, the second is a pair, and then you have a flock.</p></div>
+<div><div class="g">nine ducks at my pond</div><p>Most animals bring company. So do trees, houses and kites.</p></div>
+</div>
+<h2>The seed packet</h2>
+<p>There’s a flower for every letter. Many share its first letter, like daisy, poppy and tulip.</p>
+<div class="g seeds">aster bell corn daisy echo forget gem hydra iris jas king lav mari nas orchid poppy queen rose sunny tulip ursin violet wind xera yarrow zinnia</div>
+<p class="more">These words have a picture of their own: sun, moon, star, cloud, rain, snow, night, rainbow, umbrella, kite, cat, dog, bird, owl, duck, frog, fish, rabbit, hedgehog, bee, ladybird, butterfly, snail, mushroom, tree, pond, house, snowman, tent and flock.</p>
+<p><a href="https://github.com/cozy-isaac/garden-font">See the code on GitHub</a></p>
+</div></section>
+</main></body></html>

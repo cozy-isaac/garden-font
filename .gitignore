@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+*.pkl
+/font/Garden.*
+/shots/
+.DS_Store
