@@ -1,5 +1,5 @@
 """The drawings. A shape is a list of contours; a contour alternates on-curve and off-curve points.
-A picture is a list of (shape, colour) layers, drawn from back to front. A placed shape (Placed) is stored
+A picture is a list of (shape, color) layers, drawn from back to front. A placed shape (Placed) is stored
 in the font once and pointed at from everywhere it is used, which keeps the file small."""
 from math import cos, sin, pi, hypot, sqrt
 
@@ -34,8 +34,8 @@ blue2 #2F58B5
 sky #93C5F5
 brown #5A3216
 black #2B1D1A
-grey #9AA3AD
-grey2 #7C858F
+gray #9AA3AD
+gray2 #7C858F
 wing #DDEBFA
 glow #FFE98A
 ice #BFE3F2
@@ -94,7 +94,7 @@ DOME = [(x, 110 - x * x / 700, .5) for x in range(-300, 301, 100)] + [(x, 10 - x
 RAYS = [band([(0, -260), (x, 60 - x * x / 700)], 16) for x in range(-300, 301, 100)]
 ROSE = [([ell(170 * cos(a), 170 * sin(a), 165) for a in [UP + 2 * pi * i / 5 for i in range(5)]], "red2"), ([ell(90 * cos(a), 90 * sin(a), 150) for a in [2 * pi * i / 4 for i in range(4)]], "red"),
         ([band(arc(0, 0, 190, -2.6, .2), 26), band(arc(0, 0, 120, .3, 3.4), 24), band(arc(0, 0, 60, -2, 2), 22)], "red2")]
-BLOOM = {     # one flower for each first letter, about 330 units in radius, centred on 0,0
+BLOOM = {     # one flower for each first letter, about 330 units in radius, centered on 0,0
  "a": ("aster", [(ring(18, 90, 320, 30), "purple"), (ring(18, 80, 250, 24, .17), "lilac"), ([ell(0, 0, 105)], "yellow")]),
  "b": ("bluebell", [([band([(-190, 60), (-120, 240), (60, 290), (210, 170)], 24)], "stem"), *many(bell("blue", "blue2"), [(-190, 10, 1.15), (15, 180, 1.15), (215, 80, 1.15)])]),
  "c": ("cornflower", [([c for i in range(9) for c in move([poly((0, 60), (-85, 300), (-40, 265), (0, 335), (40, 265), (85, 300))], rot=2 * pi * i / 9)], "blue"), (ring(9, 30, 170, 28, .2), "blue2"), ([ell(0, 0, 60)], "purple2")]),
@@ -124,7 +124,7 @@ BLOOM = {     # one flower for each first letter, about 330 units in radius, cen
 }
 
 
-# the same flower in other colours, chosen by the second letter: its own colours, then three sets of stand-ins
+# the same flower in other colors, chosen by the second letter: its own colors, then three sets of stand-ins
 ALT = {c: [dict(zip(own.split(), alt.split())) for alt in alts] for c, (own, *alts) in {
  "a": ("purple lilac", "pink2 pink", "blue sky", "magenta pink"), "b": ("blue blue2", "lilac purple", "pink pink2", "sky blue"),
  "c": ("blue blue2 purple2", "pink2 magenta red2", "white sky blue2", "purple purple2 black"), "d": ("white", "pink", "sky", "cream"),
@@ -177,7 +177,7 @@ def plant(c, shade, n, wet):
     return out + pic(top, x, y, SIZE[n] * (1.06 if wet else 1))
 
 TWIG = [band([(0, 0), (120, 40), (200, 130)], 22)]
-SHAPES = {     # what a letter adds to the stem, growing to the right from 0,0; "*" takes the letter's colour
+SHAPES = {     # what a letter adds to the stem, growing to the right from 0,0; "*" takes the letter's color
  "lance": [([lens(0, 0, 330, 150, 85)], "*")],
  "round": [([band([(0, 0), (110, 60)], 22), ell(205, 105, 125, 88, .45)], "*")],
  "heart": [([band([(0, 0), (110, 50)], 22), ell(170, 135, 78, 100, .5), ell(215, 50, 100, 78, .3), poly((110, 40), (150, 190), (345, 150), (240, 0))], "*")],
@@ -194,12 +194,12 @@ SHAPES = {     # what a letter adds to the stem, growing to the right from 0,0; 
 PART = {k: v.split() for k, v in zip("abcdefghijklmnopqrstuvwxyz", """bud pink,lance leaf,heart leaf2,fern leaf3,blossom white,trefoil leaf,twin leaf3,curl leaf2,berry red,catkin gold,willow leaf2,twin leaf2,cup lilac,
 round leaf,bud yellow,heart leaf3,catkin pink2,lance leaf2,willow leaf3,round leaf2,berry blue,cup orange,trefoil leaf2,curl leaf3,blossom yellow,fern leaf2""".replace("\n", "").split(","))}
 BEEPIC = [([ell(-45, 75, 75, 42, .7), ell(40, 80, 75, 42, -.5 + pi)], "wing"), ([ell(0, 0, 105, 68)], "yellow"), ([band([(-25, 66), (-25, -66)], 28), band([(38, 60), (38, -60)], 26), ell(-92, 5, 42, 46)], "black")]
-TRAIL = [([ell(150 + 62 * i, 34 * sin(i * 1.1), 11) for i in range(6)], "grey2")]
+TRAIL = [([ell(150 + 62 * i, 34 * sin(i * 1.1), 11) for i in range(6)], "gray2")]
 def part(c, i, n, wet):
     """what the letter at place i of an n-letter word adds, measured from the start of the word"""
     bx, by, br = bloom_at(n, wet)
     if c == "'": return pic(BEEPIC + TRAIL, bx + br * .8 + 60, by + br * .75, 1.05)
-    shape, colour = PART[c]; p = [(s, colour if k == "*" else k) for s, k in SHAPES[shape]]
+    shape, color = PART[c]; p = [(s, color if k == "*" else k) for s, k in SHAPES[shape]]
     if n >= TREE:
         a, d = i * 2.4, .8 * br * sqrt(i / n); x, y = bx + d * cos(a), by + d * sin(a)
         return pic(p, x, y, .95, .3 if cos(a) > 0 else -.3, cos(a) < 0)
@@ -209,19 +209,19 @@ def part(c, i, n, wet):
     return pic(p, x, y, q, 0, side < 0)
 
 # ---------------------------------------------------------------- animals and small things
-LADYBIRD = [([ell(100, 60, 48)], "black"), ([poly(*arc(0, 0, 125, 0, pi))], "red"), ([band([(0, 0), (12, 123)], 14), ell(-45, 50, 20), ell(50, 65, 18), ell(-20, 97, 15)], "black"), ([ell(116, 72, 9)], "white")]
+LADYBUG = [([ell(100, 60, 48)], "black"), ([poly(*arc(0, 0, 125, 0, pi))], "red"), ([band([(0, 0), (12, 123)], 14), ell(-45, 50, 20), ell(50, 65, 18), ell(-20, 97, 15)], "black"), ([ell(116, 72, 9)], "white")]
 BUTTERFLY = [([ell(-130, 90, 150, 110, -.6), ell(130, 90, 150, 110, .6)], "orange"), ([ell(-95, -90, 105, 85, .5), ell(95, -90, 105, 85, -.5)], "gold"), ([ell(-150, 105, 50, 36, -.6), ell(150, 105, 50, 36, .6)], "cream"), ([ell(0, 0, 24, 150), band([(0, 130), (-70, 250)], 14), band([(0, 130), (70, 250)], 14)], "black")]
 SNAIL = [([band([(-210, 35), (200, 35)], 90, 80), ell(225, 110, 62, 95), band([(240, 180), (285, 290)], 16), band([(205, 180), (200, 300)], 16)], "gold"), ([ell(0, 190, 175)], "pink2"), ([band(arc(0, 190, 120, 0, 9.5, 30, 15), 30, 18)], "magenta"), ([ell(285, 292, 18), ell(200, 302, 18), ell(245, 120, 13)], "black")]
 def bug(b, spot, wet):
     """a bug after a word: drawn from the end of that word"""
-    if spot == "free": return {"ladybird": pic(LADYBIRD, 100, 45), "butterfly": pic(BUTTERFLY, 110, 1500, 1.1), "snail": pic(SNAIL, 60, 0)}[b]
-    if spot == "cat": return {"ladybird": pic(LADYBIRD, 52, 668, .8, .1), "butterfly": pic(BUTTERFLY, 110, 960, .95, -.25), "snail": pic(SNAIL, 260, 0, .85, 0, True)}[b]
+    if spot == "free": return {"ladybug": pic(LADYBUG, 100, 45), "butterfly": pic(BUTTERFLY, 110, 1500, 1.1), "snail": pic(SNAIL, 60, 0)}[b]
+    if spot == "cat": return {"ladybug": pic(LADYBUG, 52, 668, .8, .1), "butterfly": pic(BUTTERFLY, 110, 960, .95, -.25), "snail": pic(SNAIL, 260, 0, .85, 0, True)}[b]
     n = spot; x, y, r = bloom_at(n, wet); x -= n * ADV
     if n >= TREE:
         if b == "snail": return pic(SNAIL, x + 75 + 6 * (n - TREE), 480, .8, UP)
-        return pic(LADYBIRD, x + .72 * r, y + .42 * r, 1.15, -.75) if b == "ladybird" else pic(BUTTERFLY, x + .3 * r, y + 1.04 * r, 1.15, -.2)
+        return pic(LADYBUG, x + .72 * r, y + .42 * r, 1.15, -.75) if b == "ladybug" else pic(BUTTERFLY, x + .3 * r, y + 1.04 * r, 1.15, -.2)
     if b == "snail": return pic(SNAIL, stalk(n, .5, wet)[0] - n * ADV + 18, max(130, stalk(n, .42, wet)[1]), .34 + .05 * n, UP) if n > 2 else pic(SNAIL, 60, 0, .8)
-    if b == "ladybird": return pic(LADYBIRD, x + .5 * r, y + .62 * r, .55 + .07 * n, -.65)
+    if b == "ladybug": return pic(LADYBUG, x + .5 * r, y + .62 * r, .55 + .07 * n, -.65)
     return pic(BUTTERFLY, x + .15 * r, y + r + 40, .6 + .06 * n, -.25)
 
 def bird(col, dark, beak, wings=True):
@@ -252,7 +252,7 @@ def toad(d, x=ADV / 2):
     return [([poly((x - 45, -20), (x - 34, h + 10), (x + 34, h + 10), (x + 45, -20))], "cream"), ([poly(*cap)], "red" if d % 2 else "orange"), ([ell(x - w * .45, h + w * .3, w * .15), ell(x + w * .1, h + w * .55, w * .17), ell(x + w * .55, h + w * .22, w * .13)], "white")]
 LITTLE = {
  "fence": [([band([(-190, 190), (400, 190)], 60), band([(-190, 420), (400, 420)], 60)], "cream"), ([poly((x - 60, -20), (x - 60, 520), (x, 600), (x + 60, 520), (x + 60, -20)) for x in (-90, 108, 306)], "white")],
- "pebbles": [([ell(30, 40, 120, 85)], "grey"), ([ell(180, 25, 90, 62)], "grey2")]}
+ "pebbles": [([ell(30, 40, 120, 85)], "gray"), ([ell(180, 25, 90, 62)], "gray2")]}
 PUDDLE = [([ell(108, 48, 150, 34)], "blue"), ([ell(80, 54, 70, 12)], "sky")]
 
 # ---------------------------------------------------------------- weather, one letter's width at a time
@@ -294,7 +294,7 @@ DOG = {"": DOGBODY + DOGHEAD, "umbrella": DOGBODY + DOGHEAD + brolly(120, 1090, 
  "asleep": [([ell(-40, 170, 390, 190), ell(300, 130, 180, 125), ell(420, 95, 95, 65)], "fur2"), ([ell(-180, 230, 130, 95), ell(200, 170, 65, 130, .3)], "fur"), ([ell(500, 115, 30, 24), band([(300, 175), (335, 155), (370, 175)], 14)], "black")] + zz(420, 420)}
 def house(night, snow):
     pane = "glow" if night else "sky"
-    p = [([box(180, 1000, 310, 1450)], "red2"), ([ell(245, 1560, 60), ell(300, 1680, 78), ell(390, 1810, 95)], "white" if not snow else "grey"), ([box(-460, -20, 460, 850)], "cream"), ([poly((-580, 800), (0, 1380), (580, 800))], "red"), ([box(-110, -20, 110, 470)], "trunk"), ([box(-370, 480, -180, 690), box(180, 480, 370, 690)], pane), ([band([(-275, 480), (-275, 690)], 16), band([(275, 480), (275, 690)], 16)], "trunk"), ([ell(65, 230, 20)], "yellow")]
+    p = [([box(180, 1000, 310, 1450)], "red2"), ([ell(245, 1560, 60), ell(300, 1680, 78), ell(390, 1810, 95)], "white" if not snow else "gray"), ([box(-460, -20, 460, 850)], "cream"), ([poly((-580, 800), (0, 1380), (580, 800))], "red"), ([box(-110, -20, 110, 470)], "trunk"), ([box(-370, 480, -180, 690), box(180, 480, 370, 690)], pane), ([band([(-275, 480), (-275, 690)], 16), band([(275, 480), (275, 690)], 16)], "trunk"), ([ell(65, 230, 20)], "yellow")]
     return p + [([poly((-600, 790), (0, 1410), (600, 790), (520, 800), (380, 960), (290, 950), (190, 1100), (90, 1130), (0, 1220), (-110, 1100), (-210, 1090), (-300, 950), (-400, 940), (-510, 800)), ell(245, 1450, 85, 35)], "white")] if snow else p
 def pine(snow):
     tiers = [((-520, 330), (0, 1150), (520, 330)), ((-430, 800), (0, 1560), (430, 800)), ((-330, 1260), (0, 1950), (330, 1260))]
@@ -314,21 +314,21 @@ PICTURES = {
  "night": {"": [([ell(0, HIGH, 390)], "cream"), ([ell(-130, HIGH + 120, 80), ell(120, HIGH - 60, 105), ell(-90, HIGH - 180, 55), ell(150, HIGH + 190, 42)], "fur2")]},
  "star": {"": [([star(0, HIGH, 380)], "gold"), ([star(0, HIGH, 230)], "yellow")]},
  "cloud": {"": [(cloud(0, HIGH, 1.25), "white"), ([ell(-120, HIGH - 90, 260, 70), ell(170, HIGH - 90, 220, 60)], "wing")]},
- "rain": {"": [([lens(a, 2350 - b, a - 60, 2160 - b, 26) for a, b in ((-250, 0), (-90, 160), (60, 20), (220, 170), (340, 10), (-180, 420), (10, 450), (180, 500), (300, 380), (-300, 760), (-80, 800), (120, 880), (290, 720))], "blue"), (cloud(0, HIGH + 50, 1.15), "grey")]},
+ "rain": {"": [([lens(a, 2350 - b, a - 60, 2160 - b, 26) for a, b in ((-250, 0), (-90, 160), (60, 20), (220, 170), (340, 10), (-180, 420), (10, 450), (180, 500), (300, 380), (-300, 760), (-80, 800), (120, 880), (290, 720))], "blue"), (cloud(0, HIGH + 50, 1.15), "gray")]},
  "snow": {"": [([c for a, b in ((-250, 0), (-60, 190), (120, 20), (290, 210), (-170, 480), (60, 560), (260, 520), (-280, 850), (0, 950), (200, 900)) for c in flake(a, 2230 - b, 62)], "white"), (cloud(0, HIGH + 50, 1.15), "wing")]},
  "rainbow": {"": pic(bow(1350), 0, 0) + [(cloud(-1080, 160, .75) + cloud(1080, 160, .75), "white")]},
  "umbrella": {"": brolly(0, 1000, 1.7)},
- "kite": {"": [([band([(-330, 0), (-200, 500), (-260, 1000), (-60, 1500), (60, 1900)], 14)], "grey2"), ([poly((60, 1850), (-230, 2330), (60, 2700), (350, 2330))], "red"), ([poly((60, 1850), (60, 2700), (350, 2330)), poly((-150, 1400), (-60, 1500), (-160, 1570)), poly((40, 1470), (-60, 1500), (10, 1590))], "yellow")]},
+ "kite": {"": [([band([(-330, 0), (-200, 500), (-260, 1000), (-60, 1500), (60, 1900)], 14)], "gray2"), ([poly((60, 1850), (-230, 2330), (60, 2700), (350, 2330))], "red"), ([poly((60, 1850), (60, 2700), (350, 2330)), poly((-150, 1400), (-60, 1500), (-160, 1570)), poly((40, 1470), (-60, 1500), (10, 1590))], "yellow")]},
  "cat": CAT, "dog": DOG,
  "bird": {"": [([box(-28, -20, 28, 900)], "trunk"), ([box(-210, 880, 210, 1300)], "sky"), ([poly((-290, 1270), (0, 1570), (290, 1270))], "red2"), ([ell(0, 1110, 80)], "brown"), ([band([(0, 990), (0, 940)], 24)], "trunk")] + pic(bird("blue", "blue2", "orange", False), -10, 1715, .9)},
  "owl": {"": [([box(-60, -20, 60, 700), band([(-330, 700), (330, 700)], 90)], "trunk")] + pic(OWL, 0, 730, 1.15)},
  "duck": {"": WATER + pic(DUCK, 0, 30)}, "pond": {"": WATER + REEDS + LILY + pic(DUCK, -180, 70, .7), "ice": [([ell(0, 60, 640, 105)], "white"), ([ell(-30, 70, 540, 75)], "ice"), ([band([(-300, 60), (-80, 95), (60, 60)], 12), band([(120, 90), (330, 55)], 12)], "white")] + REEDS},
  "frog": {"": [([ell(0, 60, 470, 75)], "leaf3"), ([ell(-190, 160, 130, 90, .5), ell(190, 160, 130, 90, -.5), ell(0, 230, 230, 190), ell(-110, 430, 82), ell(110, 430, 82)], "leaf2"), ([ell(0, 180, 140, 110)], "cream"), ([ell(-110, 440, 50), ell(110, 440, 50)], "white"), ([ell(-105, 440, 26), ell(105, 440, 26), band(arc(0, 380, 130, pi + .5, 2 * pi - .5, 8), 16)], "black")]},
  "fish": {"": WATER + pic(FISH, 0, 640, 1, .55) + [([lens(-230, 130, -330, 330, 30), lens(-150, 130, -160, 380, 30), lens(-70, 130, 30, 310, 30)], "sky")]},
- "rabbit": {"": [([ell(-230, 160, 85)], "white"), ([ell(-20, 220, 235, 230), ell(150, 520, 165, 150), ell(90, 790, 52, 190, .12), ell(200, 790, 52, 190, -.12), ell(130, 45, 120, 50)], "grey"), ([ell(90, 790, 24, 130, .12), ell(200, 790, 24, 130, -.12), ell(295, 510, 24, 18)], "pink"), ([ell(200, 560, 22, 28)], "black")]},
+ "rabbit": {"": [([ell(-230, 160, 85)], "white"), ([ell(-20, 220, 235, 230), ell(150, 520, 165, 150), ell(90, 790, 52, 190, .12), ell(200, 790, 52, 190, -.12), ell(130, 45, 120, 50)], "gray"), ([ell(90, 790, 24, 130, .12), ell(200, 790, 24, 130, -.12), ell(295, 510, 24, 18)], "pink"), ([ell(200, 560, 22, 28)], "black")]},
  "hedgehog": {"": [([lens(-40, 120, -40 + 470 * cos(a), 120 + 440 * sin(a), 80) for a in [.35 + 2.6 * i / 13 for i in range(14)]] + [ell(-40, 170, 330, 230)], "fur"), ([ell(230, 130, 190, 125), poly((300, 210), (490, 110), (300, 50)), ell(-150, 15, 60, 32), ell(130, 15, 60, 32)], "fur2"), ([ell(485, 115, 34), ell(290, 175, 22)], "black")]},
- "bee": {"": pic(BEEPIC, 0, 1250, 2.1) + [([ell(290 + 85 * i, 1250 + 150 * sin(i * .9), 18) for i in range(7)], "grey2")]},
- "ladybird": {"": [([band([(-60 - 70 * s, 200), (-60 - 110 * s, -10)], 26) for s in (-2, 0, 2)], "black")] + pic(LADYBIRD, -40, 40, 2.6)},
+ "bee": {"": pic(BEEPIC, 0, 1250, 2.1) + [([ell(290 + 85 * i, 1250 + 150 * sin(i * .9), 18) for i in range(7)], "gray2")]},
+ "ladybug": {"": [([band([(-60 - 70 * s, 200), (-60 - 110 * s, -10)], 26) for s in (-2, 0, 2)], "black")] + pic(LADYBUG, -40, 40, 2.6)},
  "butterfly": {"": pic(BUTTERFLY, 0, 1350, 2.3, .15)}, "snail": {"": pic(SNAIL, 0, 0, 1.6)},
  "mushroom": {"": pic(toad(9, 0), -60, 0, 1.6) + pic(toad(4, 0), 430, 0, 1.2)},
  "tree": {"": pic(pine(0), 0, 0, 1.25), "snow": pic(pine(1), 0, 0, 1.25)},
@@ -343,7 +343,7 @@ PICTURES = {
 def together(p, seats): return [l for x, y, k, f in seats for l in pic(p, x, y, k, 0, f)]
 HEART = [([ell(-48, 40, 62, 60, .5), ell(48, 40, 62, 60, -.5), poly((-100, 20), (100, 20), (0, -110))], "red")]
 def coat(who, **new):
-    """the same animal in other colours; the butterfly it chases keeps its own"""
+    """the same animal in other colors; the butterfly it chases keeps its own"""
     out = {m: [(s, new.get(c, c)) for s, c in p] for m, p in who.items() if m != "chase"}
     if "play" in out: out["chase"] = out["play"] + pic(BUTTERFLY, 430, 960, .95, -.25)
     return out
@@ -360,12 +360,12 @@ def pals(who, other, small, d, k):
             last = (seats[1][0], 0, k, False)
             for m in ("play", "chase"): out[crowd][m] = together(who[""], seats[:1]) + together(other[m], (last,)) + (together(small[""], seats[2:]) if crowd == 3 else [])
     return out
-CAT2, KITTEN = coat(CAT, orange="grey", gold="grey2", cream="white"), coat(CAT, orange="gold", gold="orange")
+CAT2, KITTEN = coat(CAT, orange="gray", gold="gray2", cream="white"), coat(CAT, orange="gold", gold="orange")
 DOG2, PUPPY = coat(DOG, fur2="cream", fur="fur2"), coat(DOG, fur2="fur", fur="brown")
 for who, each, d, k in (("cat", (CAT, CAT2, KITTEN), 300, .9), ("dog", (DOG, DOG2, PUPPY), 400, .82)):
     for crowd, p in pals(*each, d, k).items(): PICTURES[who + str(crowd)] = p
 def seated(who, seat, mood, flip):
-    """a cat or dog that has moved towards a friend one short word away; the one on the right brings what they share"""
+    """a cat or dog that has moved toward a friend one short word away; the one on the right brings what they share"""
     gap = int(seat[1:]); half = (3 + gap) * ADV / 2; x = -half + 560 if flip else half - 560
     p = pic(who["asleep"][:-1] if mood == "asleep" else who["" if mood == "umbrella" else mood], x, 0, .95, 0, flip)
     if not flip: return p
@@ -377,7 +377,7 @@ for who, left, right in (("cat", CAT, CAT2), ("dog", DOG, DOG2)):
 def several(name, *crowds):
     for n, seats in zip((2, 3), crowds): PICTURES[name + str(n)] = {m: together(p, seats) for m, p in PICTURES[name].items()}
 def row(d, k, y=0, baby=.62): return ((-d, 0, k, False), (d, y, k, True)), ((-1.4 * d, y, k, False), (1.4 * d, y, k, True), (0, 0, baby * k, False))
-for name, d, k in (("owl", 330, .85), ("frog", 420, .8), ("rabbit", 270, .85), ("hedgehog", 400, .72), ("ladybird", 330, .75), ("snail", 330, .8), ("snowman", 480, .8), ("mushroom", 470, .75)): several(name, *row(d, k))
+for name, d, k in (("owl", 330, .85), ("frog", 420, .8), ("rabbit", 270, .85), ("hedgehog", 400, .72), ("ladybug", 330, .75), ("snail", 330, .8), ("snowman", 480, .8), ("mushroom", 470, .75)): several(name, *row(d, k))
 several("house", ((-560, 0, .85, False), (560, 0, .72, False)), ((-880, 0, .8, False), (880, 0, .72, False), (0, 0, .92, False)))
 several("tree", ((-330, 0, .95, False), (380, 0, .72, False)), ((-600, 0, .8, False), (620, 0, .7, False), (0, 0, 1, False)))
 several("butterfly", ((-300, 200, .72, False), (330, -150, .6, True)), ((-480, 250, .62, False), (90, 520, .52, True), (420, -150, .66, True)))

@@ -10,7 +10,7 @@ def grown(t):
     g = [names[i.codepoint] for i in b.glyph_infos]
     return [k[:2] if k[0] == "SKY" else k for k in g], sum(p.x_advance for p in b.glyph_positions)
 WORD = re.compile(r"(?:[^\W\d_]|['’])+")
-BUGS = {".": "ladybird", "…": "ladybird", "!": "butterfly", "?": "snail"}
+BUGS = {".": "ladybug", "…": "ladybug", "!": "butterfly", "?": "snail"}
 plain = lambda c: "'" if c in "'’" else unicodedata.normalize("NFD", c)[0].lower()
 def mood(pic, sky, nextchar):
     pic = pic.rstrip("23")
@@ -22,7 +22,7 @@ def expected(t):
     words = [(m.start(), "".join(map(plain, m.group()))) for m in WORD.finditer(t)]; sky = 0
     for _, w in words: sky |= WEATHER.get(WORDS.get(w, "").rstrip("23"), 0)
     wet, piece, ends, seat = int(bool(sky & RAIN)), {}, {}, {}
-    # friends pair up from the end of the text backwards
+    # friends pair up from the end of the text backward
     pets = [(at, w) for at, w in words if w in ("cat", "dog")]; flat = "".join(map(plain, t))
     for (at, w), before in reversed(list(zip(pets, [(-1, "")] + pets))):
         after = next((a for a, _ in pets if a > at), None)

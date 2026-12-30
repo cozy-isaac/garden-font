@@ -14,24 +14,24 @@ TREE = 9                                  # words this long grow into trees
 AZ = "abcdefghijklmnopqrstuvwxyz"
 BEE = "'"                                 # an apostrophe inside a word is a bee beside the plant
 LET = AZ + BEE
-SHADE = {c: i % 4 for i, c in enumerate("aeiourlnstchdmpgbykwfvjxqz")}     # second letter -> colour of the flower
+SHADE = {c: i % 4 for i, c in enumerate("aeiourlnstchdmpgbykwfvjxqz")}     # second letter -> color of the flower
 RAIN, NIGHT, SNOW, PLAY = 1, 2, 4, 8                                       # what the sky can hold; PLAY: a bug is about
 WORDS = {w: p for p, ws in {
     "sun": "sun", "moon": "moon", "star": "star", "cloud": "cloud", "rain": "rain", "snow": "snow", "night": "night",
     "rainbow": "rainbow", "umbrella": "umbrella", "kite": "kite", "cat": "cat kitten", "dog": "dog puppy", "bird": "bird",
     "owl": "owl", "duck": "duck", "frog": "frog", "fish": "fish", "rabbit": "rabbit bunny", "hedgehog": "hedgehog",
-    "bee": "bee", "ladybird": "ladybird ladybug bug", "butterfly": "butterfly", "snail": "snail",
+    "bee": "bee", "ladybug": "ladybug ladybird bug", "butterfly": "butterfly", "snail": "snail",
     "mushroom": "mushroom", "tree": "tree", "pond": "pond", "house": "home house", "snowman": "snowman", "tent": "tent", "flock": "flock",
     # a plural is a pair: the picture's name with a 2. After a number above two it becomes a group, with a 3
     "cat2": "cats kittens", "dog2": "dogs puppies", "bird2": "birds", "star2": "stars", "cloud2": "clouds", "kite2": "kites", "owl2": "owls", "duck2": "ducks",
-    "frog2": "frogs", "rabbit2": "rabbits bunnies", "hedgehog2": "hedgehogs", "bee2": "bees", "ladybird2": "ladybirds ladybugs bugs", "butterfly2": "butterflies",
+    "frog2": "frogs", "rabbit2": "rabbits bunnies", "hedgehog2": "hedgehogs", "bee2": "bees", "ladybug2": "ladybugs ladybirds bugs", "butterfly2": "butterflies",
     "snail2": "snails", "mushroom2": "mushrooms", "tree2": "trees", "house2": "houses homes", "snowman2": "snowmen"}.items() for w in ws.split()}
 MANY = "three four five six seven eight nine ten many several".split()
 base = lambda p: p.rstrip("23")
 FRIENDS = ("cat", "dog")                  # "cat and dog" or "a cat and a dog" sit together: gap in letters between the words
 GAPS = {5: "and", 7: "and a"}
 SEATS = [s + str(g) for g in GAPS for s in "LR"]
-WEATHER = {"rain": RAIN, "night": NIGHT, "snow": SNOW, "bee": PLAY, "ladybird": PLAY, "butterfly": PLAY, "snail": PLAY}
+WEATHER = {"rain": RAIN, "night": NIGHT, "snow": SNOW, "bee": PLAY, "ladybug": PLAY, "butterfly": PLAY, "snail": PLAY}
 # how a picture changes with the sky: (needs all of these, the change), first match wins
 MOODS = {"cat": [(RAIN, "umbrella"), (NIGHT, "asleep"), (PLAY, "chase"), (SNOW, "scarf")], "dog": [(RAIN, "umbrella"), (NIGHT, "asleep"), (SNOW, "scarf")],
          "house": [(NIGHT | SNOW, "nightsnow"), (NIGHT, "night"), (SNOW, "snow")], "sun": [(RAIN, "rainbow")], "pond": [(SNOW, "ice")],
@@ -58,7 +58,7 @@ seated = lambda p: [m for _, m in MOODS[p] if m != "chase"]
 SP = {(p, n, m): alloc("SP", p, n, m) for p, n in SIZES for m in moods(p, n) + ([s + m for s in SEATS for m in ["", *seated(p)]] if p in FRIENDS and n == 3 else [])}
 Q = {p: alloc("Q", p) for p in dict.fromkeys(WORDS.values())}             # the other letters of a picture word
 NIL, PUDDLE = alloc("NIL"), alloc("PUDDLE")
-BUGS = ("ladybird", "butterfly", "snail")
+BUGS = ("ladybug", "butterfly", "snail")
 SPOTS = [("free", 0), ("cat", 0), *((n, w) for w in (0, 1) for n in range(1, MAX + 1))]
 BUG = {(b, *s): alloc("BUG", b, *s) for b in BUGS for s in SPOTS}         # on the ground, by a cat, or on a plant
 BIRD = {(b, q, *s): alloc("BIRD", b, q, *s) for q in range(3) for b in (0, 1, 2, "night") for s in [("free", 0), ("roof", 0), *((n, w) for w in (0, 1) for n in range(TREE, MAX + 1))]}
@@ -67,7 +67,7 @@ TOAD = fam("TOAD", range(10))
 V = lambda f: set(f.values())
 
 def program():
-    small = {".": BUG["ladybird", "free", 0], "\u2026": BUG["ladybird", "free", 0], "!": BUG["butterfly", "free", 0], "?": BUG["snail", "free", 0], ",": BIRD[0, 0, "free", 0],
+    small = {".": BUG["ladybug", "free", 0], "\u2026": BUG["ladybug", "free", 0], "!": BUG["butterfly", "free", 0], "?": BUG["snail", "free", 0], ",": BIRD[0, 0, "free", 0],
              **dict.fromkeys("-\u2013\u2014", SMALL["fence"]), **dict.fromkeys(":;", SMALL["pebbles"]), **{str(d): TOAD[d,] for d in range(10)}}
     multiple({CHR[ch]: [SKY[0, i * 3 % 5, 0], C[fold(ch),] if fold(ch) else small.get(ch, NIL), LAB[ch, 0]] for i, ch in enumerate(CHARS)})
     lab, sky = V(LAB), V(SKY)
@@ -145,6 +145,6 @@ def program():
     rev([Rule({BUG[b, "free", 0]: BUG[b, "cat", 0] for b in BUGS}, back=[sky, lab, V(Q)] * (n - 1) + [sky, lab, {g for (p, k, m), g in SP.items() if base(p) == "cat" and k == n and m == "play"}])
          for n in sorted({n for p, n in SIZES if base(p) == "cat"})], free=False)
     rev([Rule({LAB[ch, 0]: LAB[ch, 1] for ch in CHARS}, back=[ALL, has(SNOW)])], free=False)
-    # Browsers decide what to reuse while you type from "unsafe to break" flags; flag every neighbouring pair.
+    # Browsers decide what to reuse while you type from "unsafe to break" flags; flag every neighboring pair.
     out = set().union(*map(V, (LAB, SKY, F, L, SP, Q, BUG, BIRD, SMALL, TOAD))) | {NIL, PUDDLE}
     rev([Rule({g: g for g in out}, back=[out])], free=False)

@@ -30,7 +30,7 @@ def letter(ch):
     if ord(ch) in cm:
         r = DecomposingRecordingPen(gs); gs[cm[ord(ch)]].draw(r); r.replay(TransformPen(p, (S, 0, 0, S, 0, LINE)))
     return p.glyph()
-COLOUR = {k: i for i, k in enumerate(art.PAL)}
+COLOR = {k: i for i, k in enumerate(art.PAL)}
 glyphs, layers, pool, adv = {}, {}, {}, {}
 def plain(contours):
     k = tuple(tuple((round(x), round(y)) for x, y in c) for c in contours)
@@ -57,10 +57,10 @@ def layer(s):
         glyphs[pool[k]] = g
     return pool[k]
 def paint(g, picture, text=None):
-    """colour layers, plus a bare diagonal line that tells browsers how big the glyph is"""
+    """color layers, plus a bare diagonal line that tells browsers how big the glyph is"""
     if not picture: return
-    layers[name(g)] = [(layer(s), COLOUR[c]) for s, c in picture]
-    if text is not None: layers[name(g)].append((text, COLOUR["label"]))
+    layers[name(g)] = [(layer(s), COLOR[c]) for s, c in picture]
+    if text is not None: layers[name(g)].append((text, COLOR["label"]))
     pts = [q for s, _ in picture for q in art.points(s)]; xs, ys = [x for x, _ in pts], [y for _, y in pts]
     p = TTGlyphPen(None); p.moveTo((round(min(xs)), round(min(ys)))); p.lineTo((round(max(xs)), round(max(ys)))); p.closePath(); glyphs[name(g)] = p.glyph()
 for i, ch in enumerate(CHARS):
@@ -82,7 +82,7 @@ empty = TTGlyphPen(None).glyph(); full = {n: glyphs.get(n, empty) for n in order
 fb = FontBuilder(UPM, isTTF=True); fb.setupGlyphOrder(order); fb.setupCharacterMap({ord(c): name(g) for c, g in CHR.items()}); fb.setupGlyf(full)
 fb.setupHorizontalMetrics({n: (adv.get(i, 0), getattr(full[n], "xMin", 0) or 0) for i, n in enumerate(order)})
 fb.setupHorizontalHeader(ascent=ASC, descent=DESC)
-fb.setupNameTable({"familyName": "Word Garden", "styleName": "Regular", "copyright": "Letter outlines derived from DejaVu Sans Mono (Bitstream Vera licence)."})
+fb.setupNameTable({"familyName": "Word Garden", "styleName": "Regular", "copyright": "Letter outlines derived from DejaVu Sans Mono (Bitstream Vera license)."})
 fb.setupOS2(sTypoAscender=ASC, sTypoDescender=DESC, sTypoLineGap=0, usWinAscent=ASC, usWinDescent=-DESC, fsSelection=0xC0, version=4); fb.setupPost(keepGlyphNames=False)
 f = fb.font
 f["COLR"] = buildCOLR(layers, version=0, glyphMap=f.getReverseGlyphMap())

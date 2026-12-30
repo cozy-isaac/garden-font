@@ -9,7 +9,7 @@ A font that grows a garden out of ordinary writing, using nothing but OpenType s
 - The first letter picks the flower: there is one for each letter of the alphabet.
 - Every other letter adds its own leaf, bud or berry, so different words grow different plants (up to 14 letters).
 - Longer words grow taller, and words of nine letters or more are trees.
-- Bugs settle on the plant before them: `.` is a ladybird, `!` a butterfly, `?` a snail. Commas are birds, which land on trees and roofs.
+- Bugs settle on the plant before them: `.` is a ladybug, `!` a butterfly, `?` a snail. Commas are birds, which land on trees and roofs.
 - About 30 words have a picture of their own, such as cat, pond and snowman.
 - A plural is a pair, and a number above two before it makes a group. "Cat and dog" sit together. The more commas in a row, the bigger the flock.
 - Rain, snow and night change everything on their row. Cats and dogs get umbrellas, flowers grow taller, and owls and bats come out.

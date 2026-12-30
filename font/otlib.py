@@ -97,7 +97,7 @@ def nested(m):
     return NESTED.setdefault((1, (single_sub(m),), None), len(NESTED))
 
 def fwd(rules):
-    """type 6 format 3: left to right, so signals can ripple rightwards. Costs a few ops per hit."""
+    """type 6 format 3: left to right, so signals can ripple rightward. Costs a few ops per hit."""
     subs = []
     for r in rules:
         ahead = r.ahead                   # no free-span padding: lookahead is tested before backtrack here

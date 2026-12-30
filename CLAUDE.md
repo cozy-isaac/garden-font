@@ -3,7 +3,7 @@
 A font that turns writing into a garden through OpenType GSUB rules, plus the demo page in `docs/`. See README.md for the commands. This folder is its own git repo and must work without anything outside it.
 
 ## Layout
-- `font/garden.py`: the rules. `font/art.py`: the drawings and colours. `font/build.py`: puts them in a font. `font/otlib.py`: the assembler, copied from Connect Four.
+- `font/garden.py`: the rules. `font/art.py`: the drawings and colors. `font/build.py`: puts them in a font. `font/otlib.py`: the assembler, copied from Connect Four.
 - `font/check.py`: a separate Python version of the garden, compared with the font on random writing.
 - `docs/`: static site. `Garden.woff2` there is a build output that is committed on purpose. `preview.png` (1200×630) is the link preview and README picture: "A cat and a dog. Wonderful! My home," drawn with the font. Its address in the page's `og:image` tag must be a full URL.
 
@@ -21,7 +21,7 @@ A font that turns writing into a garden through OpenType GSUB rules, plus the de
 ## How the rules work
 - Each character splits into three glyphs: a piece of sky, a working glyph (its part of the picture) and a label (the letter in the soil). Only the label has a width. The pattern never changes, so rules reach the next working glyph by stepping over one label and one sky.
 - A type 8 pass runs right to left and counts the letters still to come. A type 6 pass runs left to right and counts the letters before. Together they give each letter its place and the word's length.
-- The first letter becomes the whole stem and flower for that length, and the second letter picks the flower's colours. Every other letter becomes one part, drawn shifted left so that it lands on the stem.
+- The first letter becomes the whole stem and flower for that length, and the second letter picks the flower's colors. Every other letter becomes one part, drawn shifted left so that it lands on the stem.
 - Weather: rain, snow, night and "a bug is about" are bits held by the sky glyphs. A picture word sets one, and two passes copy it along the row in both directions. Later rules only look at the sky glyph beside them.
 - `MOODS` in `garden.py` says how a picture changes with the weather. The first match wins, so put combinations first.
 - Groups: a plural is its own picture, named with a 2 (`cat2`). After "three" to "ten", "many", "several" or a number above two, it becomes the one with a 3 (`cat3`).
@@ -32,7 +32,7 @@ A font that turns writing into a garden through OpenType GSUB rules, plus the de
 
 ## Limits
 - HarfBuzz rejects a table past 16,384 subtable visits. This font uses about 360, so there is a lot of room.
-- The last lookup touches every neighbouring pair, which stops Chrome reusing old shaping while you type. Keep it last.
-- Colours use COLR version 0, one glyph per layer. The limit to watch is 65,535 glyphs; there are about 19,000.
+- The last lookup touches every neighboring pair, which stops Chrome reusing old shaping while you type. Keep it last.
+- Colors use COLR version 0, one glyph per layer. The limit to watch is 65,535 glyphs; there are about 19,000.
 - Repeated shapes are stored once and placed with component glyphs, which cannot be scaled to 2 or more. `build.py` redraws those at full size.
 - The space at the end of a wrapped row can keep a stray raindrop or star from another row.
