@@ -26,6 +26,15 @@ make test     # checks it against a plain Python version
 make serve    # http://localhost:8000
 ```
 
+<!--more-->
+## More fonts like this
+- [ConnectFour.ttf](https://cozy-isaac.github.io/connect-four-font/): plays Connect Four
+- [Othello.ttf](https://cozy-isaac.github.io/othello-font/): plays Othello
+- [Minesweeper.ttf](https://cozy-isaac.github.io/minesweeper-font/): turns words into minefields
+- [Life.ttf](https://cozy-isaac.github.io/life-font/): brings your words to life
+- [Chess.ttf](https://cozy-isaac.github.io/chess-font/): plays chess, as well as you like
+<!--/more-->
+
 ## License and credits
 
 The code is under the [MIT License](LICENSE). The fonts it builds on keep their own licenses.
