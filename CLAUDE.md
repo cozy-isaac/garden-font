@@ -8,6 +8,7 @@ A font that turns writing into a garden through OpenType GSUB rules, plus the de
 - `docs/`: static site. `Garden.woff2` there is a build output that is committed on purpose. `preview.png` (1200×630) is the link preview and README picture: "A cat and a dog. Wonderful! My home," drawn with the font. Its address in the page's `og:image` tag must be a full URL.
 
 ## Rules for changes
+- "How this works" on the page gives exact figures (steps, rules, symbols, file size). Check them again after changing the rules.
 - Keep the demo page free of JavaScript.
 - After changing `garden.py`, change `check.py` to match and run `make test`. There is no acceptable mismatch rate.
 - Before finishing a change, type into the real page in Chrome (`tools/try_page.py`) and look at the screenshots.
